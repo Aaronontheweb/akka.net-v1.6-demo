@@ -9,7 +9,7 @@ public enum ChatResponseCode
     Error = 2,
 }
 
-[AkkaSerializable(Manifest = "cr")]
+[AkkaSerializable(Manifest = "other-msg")]
 public sealed record ChatResponse(
     [property: AkkaField(0)] ChatResponseCode ResponseCode,
     [property: AkkaField(1)] string? ErrorMessage = null,
