@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Akka.Actor;
 using Akka.Hosting;
 using Akka.Remote;
+using Akka.Remote.Hosting;
 
 namespace Demo.Core;
 
@@ -13,13 +14,10 @@ public static class ChatRemoting
     [DynamicDependency(DynamicallyAccessedMemberTypes.PublicConstructors, typeof(PhiAccrualFailureDetector))]
     public static AkkaConfigurationBuilder WithChatRemoting(this AkkaConfigurationBuilder builder, int port) =>
         builder.WithActorRefProvider(ProviderSelection.Remote.Instance)
-            .AddHocon($$"""
-                akka.remote.artery {
-                    enabled = on
-                    transport = tcp
-                    canonical.hostname = "127.0.0.1"
-                    canonical.port = {{port}}
-                }
-                """, HoconAddMode.Prepend)
+            .WithArteryRemoting(artery =>
+            {
+                artery.HostName = "127.0.0.1";
+                artery.Port = port; // 0 requests an available port
+            })
             .WithChatSerializer();
 }
