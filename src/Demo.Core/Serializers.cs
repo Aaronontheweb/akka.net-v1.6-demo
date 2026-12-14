@@ -17,5 +17,8 @@ public sealed partial class ChatSerializer : AkkaSerializer
 public static class AkkaHostingExtensionMethods
 {
     public static AkkaConfigurationBuilder WithChatSerializer(this AkkaConfigurationBuilder builder)
-        => builder.WithCustomSerializer(ChatSerializer.CreateSerializerDetails);
+        => builder
+            .WithSerializationV2()
+            .WithStrictSerialization()
+            .WithCustomSerializer(ChatSerializer.CreateSerializerDetails);
 }
